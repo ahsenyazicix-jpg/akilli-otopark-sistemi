@@ -28,3 +28,21 @@ SELECT DATE(odeme_zamani) AS tarih,
 FROM odemeler
 GROUP BY DATE(odeme_zamani)
 ORDER BY tarih;
+
+-- RAPOR 4: En çok işlem yapan personel
+SELECT kullanicilar.ad_soyad,
+       kullanicilar.rol,
+       COUNT(odemeler.odeme_id) AS islem_sayisi,
+       SUM(odemeler.toplam_tutar) AS toplam_tahsilat
+FROM kullanicilar
+LEFT JOIN odemeler ON kullanicilar.kullanici_id = odemeler.kullanici_id
+GROUP BY kullanicilar.kullanici_id, kullanicilar.ad_soyad, kullanicilar.rol
+ORDER BY islem_sayisi DESC;
+
+
+-- RAPOR 5: Günün en yoğun saatleri (giriş sayısına göre)
+SELECT HOUR(giris_zamani) AS saat,
+       COUNT(*) AS giris_sayisi
+FROM park_kayitlari
+GROUP BY HOUR(giris_zamani)
+ORDER BY giris_sayisi DESC, saat ASC;
