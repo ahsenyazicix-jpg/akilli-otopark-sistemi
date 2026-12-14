@@ -23,7 +23,7 @@ Sistem; park yerlerinin sensör durumlarını, araç giriş-çıkışlarını, �
 3. Raporları görmek için `03_rapor_sorgulari.sql` dosyasındaki sorguları çalıştırın.
 
 ## 🗺️ ER Diyagramı
-![ER Diyagramı](Veritabani/ER_diyagrami.png)
+![ER Diyagramı](Veritaban%C4%B1/ER_diyagrami.png)
 
 ## 👤 Geliştirici
 [Ahsen Yazıcı] – Bilgisayar Programcılığı
